@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Color tokens ────────────────────────────────────────────────────────────
+   Light mode = clean white / near-white flat surfaces
+   Dark mode  = near-black flat surfaces
+   No shadows, no gradients — strictly flat.
+───────────────────────────────────────────────────────────────────────────── */
+:root {
+  --surface: #ffffff;
+  --panel:   #f6f6f6;
+  --hover:   #ececec;
+  --edge:    #e0e0e0;
+  --ink:     #111111;
+  --muted:   #555555;
+  --faint:   #aaaaaa;
+}
+
+.dark {
+  --surface: #0a0a0a;
+  --panel:   #111111;
+  --hover:   #1c1c1c;
+  --edge:    #242424;
+  --ink:     #f0f0f0;
+  --muted:   #808080;
+  --faint:   #3a3a3a;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html, body {
+    background-color: var(--surface);
+    color: var(--ink);
+    font-family: Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  ::-webkit-scrollbar       { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: var(--panel); }
+  ::-webkit-scrollbar-thumb { background: var(--edge); border-radius: 99px; }
+}
+
+@layer components {
+  /* ── Layout primitives ── */
+  .card {
+    background-color: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+  }
+
+  /* ── Badges ── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-success { @apply badge bg-emerald-500/15 text-emerald-500; }
+  .badge-error   { @apply badge bg-red-500/15    text-red-500; }
+  .badge-warn    { @apply badge bg-amber-500/15  text-amber-500; }
+  .badge-info    { @apply badge bg-brand-500/15  text-brand-500; }
+  .badge-running { @apply badge bg-sky-500/15    text-sky-500; }
+  .badge-pending { color: var(--muted); background-color: var(--hover); @apply badge; }
+
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 hover:bg-brand-700 text-white;
+  }
+  .btn-ghost {
+    color: var(--muted);
+    @apply btn hover:bg-hover;
+  }
+  .btn-ghost:hover { color: var(--ink); }
+  .btn-danger {
+    @apply btn text-red-500 border border-red-500/30 hover:bg-red-500/10;
+  }
+
+  /* ── Form ── */
+  .input {
+    width: 100%;
+    background-color: var(--hover);
+    border: 1px solid var(--edge);
+    color: var(--ink);
+    @apply rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all;
+  }
+  .input::placeholder { color: var(--faint); }
+
+  .label {
+    color: var(--muted);
+    @apply block text-xs font-medium mb-1;
+  }
+
+  /* ── Select inherits input ── */
+  select.input {
+    background-color: var(--hover);
+    color: var(--ink);
+  }
+}
