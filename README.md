@@ -1,8 +1,8 @@
 # IntHub — API + Data Sync Platform
 
-Connects multiple APIs, normalizes their data into a single schema, and shows everything in a dashboard. Think mini Zapier / ETL tool.
+Connects multiple APIs, normalizes their data into a single schema, and shows everything in a dashboard (like an ETL tool).
 
-## Stack (all free)
+## Stack
 
 | Layer | Tech |
 |-------|------|
